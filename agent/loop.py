@@ -96,7 +96,7 @@ def _finalize_without_tools(
     notice: str,
 ) -> str:
     """Ask the model for a final text-only reply after budget/loop stop."""
-    final_messages = list(messages) + [{"role": "system", "content": notice}]
+    final_messages = list(messages) + [{"role": "user", "content": notice}]
     response = llm.chat.completions.create(
         model=model,
         messages=final_messages,
@@ -121,16 +121,13 @@ def run_helpdesk_agent(
     intent_result = classify_intent(message, client=llm, model=model)
     trace.append(f"[Intent] {intent_result.model_dump_json()}")
 
+    system_content = (
+        f"{HELPDESK_SYSTEM_PROMPT}\n\n"
+        f"Kết quả phân loại ý định ban đầu: {intent_result.model_dump_json()}. "
+        "Hãy gọi tool phù hợp nếu cần tra đơn hàng hoặc tồn kho."
+    )
     messages: list[dict[str, Any]] = [
-        {"role": "system", "content": HELPDESK_SYSTEM_PROMPT},
-        {
-            "role": "system",
-            "content": (
-                "Kết quả phân loại ý định ban đầu: "
-                f"{intent_result.model_dump_json()}. "
-                "Hãy gọi tool phù hợp nếu cần tra đơn hàng hoặc tồn kho."
-            ),
-        },
+        {"role": "system", "content": system_content},
         {"role": "user", "content": message},
     ]
 
