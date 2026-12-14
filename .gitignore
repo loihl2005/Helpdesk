@@ -3,6 +3,7 @@
 __pycache__/
 *.pyc
 demo/
+demo_sources/
 common/
 session1/
 session2/
