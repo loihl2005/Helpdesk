@@ -29,13 +29,14 @@ Quy tắc làm việc:
 
 
 class LoopDetector:
-    """Detect repeated identical tool calls within a single agent run."""
+    """Detect repeated actions or repeated identical tool observations within a run."""
 
     def __init__(self, max_repeats: int = DEFAULT_MAX_REPEAT_CALLS) -> None:
         if max_repeats < 2:
             raise ValueError("max_repeats must be at least 2.")
         self.max_repeats = max_repeats
-        self._counts: dict[str, int] = {}
+        self._action_counts: dict[str, int] = {}
+        self._observation_counts: dict[str, int] = {}
 
     @staticmethod
     def make_signature(tool_name: str, arguments: dict[str, Any]) -> str:
@@ -44,8 +45,13 @@ class LoopDetector:
 
     def record_and_check(self, tool_name: str, arguments: dict[str, Any]) -> tuple[bool, str]:
         sig = self.make_signature(tool_name, arguments)
-        self._counts[sig] = self._counts.get(sig, 0) + 1
-        return self._counts[sig] >= self.max_repeats, sig
+        self._action_counts[sig] = self._action_counts.get(sig, 0) + 1
+        return self._action_counts[sig] >= self.max_repeats, sig
+
+    def record_observation_and_check(self, tool_name: str, result_str: str) -> tuple[bool, str]:
+        obs_sig = f"{tool_name}->{result_str}"
+        self._observation_counts[obs_sig] = self._observation_counts.get(obs_sig, 0) + 1
+        return self._observation_counts[obs_sig] >= self.max_repeats, obs_sig
 
 
 @dataclass
@@ -219,6 +225,15 @@ def run_helpdesk_agent(
                     "content": result_str,
                 }
             )
+
+            obs_repeated, _ = detector.record_observation_and_check(tool_name, result_str)
+            if obs_repeated:
+                loop_triggered = True
+                stop_reason = "loop_detected"
+                trace.append(
+                    f"[LoopDetector] Repeated identical observation for {tool_name}; stopping."
+                )
+                break
 
         if loop_triggered:
             final_answer = _finalize_without_tools(
