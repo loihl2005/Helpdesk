@@ -25,3 +25,22 @@ NovaShop là cửa hàng bán lẻ trực tuyến chuyên kinh doanh các mặt 
 - **Tính năng 2**: 2 Tool đọc dữ liệu giả JSON (tra đơn hàng, tra tồn kho)
 - **Tính năng 3**: Vòng lặp agent có ngân sách bước (`step budget`) và bộ phát hiện lặp (`loop detector`)
 - **Kiểm thử**: Chạy 3 câu hỏi mẫu và lưu kết quả vào `runs/buoi1.txt`
+
+## Hướng dẫn chạy
+
+1. Tạo môi trường ảo và cài đặt thư viện (`openai`, `pydantic`, `python-dotenv`):
+   ```bash
+   python -m venv .venv
+   pip install openai pydantic python-dotenv
+   ```
+2. Tạo file `.env` ở thư mục gốc với biến môi trường:
+   ```env
+   FITAI_API_KEY=<your_api_key>
+   ```
+3. Chạy kiểm thử từng phần hoặc toàn bộ 3 câu hỏi mẫu:
+   ```bash
+   python -m agent.intent_classifier
+   python -m agent.tools
+   python run_buoi1.py
+   ```
+   Kết quả chạy mẫu được lưu tại [`runs/buoi1.txt`](runs/buoi1.txt).
