@@ -1,5 +1,5 @@
 === LAB BUOI 1 - HELPDESK AGENT (NOVASHOP) ===
-Timestamp: 2026-12-14T22:36:33
+Timestamp: 2026-12-14T22:44:34
 
 --- Câu hỏi 1 ---
 Khách hàng: Chào shop, kiểm tra giúp mình đơn hàng DH1024 của số 0901234567 đã giao tới đâu rồi ạ?
