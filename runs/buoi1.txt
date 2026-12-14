@@ -1,0 +1,69 @@
+=== LAB BUOI 1 - HELPDESK AGENT (NOVASHOP) ===
+Timestamp: 2026-12-14T22:36:33
+
+--- Câu hỏi 1 ---
+Khách hàng: Chào shop, kiểm tra giúp mình đơn hàng DH1024 của số 0901234567 đã giao tới đâu rồi ạ?
+Intent Pydantic: {"intent":"check_order","order_id":"DH1024","phone":"0901234567"}
+Ngân sách bước: 2/6 | Tool calls: 1/10 | Stop reason: completed
+Trace:
+  [Intent] {"intent":"check_order","order_id":"DH1024","phone":"0901234567"}
+  [Step 1/6] Calling model (Qwen-27B)
+  [Tool 1/10] lookup_order({"order_id": "DH1024", "phone": "0901234567"}) -> {"found": true, "count": 1, "orders": [{"order_id": "DH1024", "phone": "0901234567", "customer_name": "Nguyễn Minh Anh", "items": [{"sku": "AT-BASIC-TRANG-L", "name": "Áo thun basic màu trắng (Size L)", "qty": 2, "price": 159000}, {"sku": "BALO-TECH-01", "name": "Balo laptop chống nước NovaTech", "qty": 1, "price": 450000}], "total_amount": 768000, "status": "Đang giao hàng", "carrier": "Giao Hàng Nhanh", "estimated_delivery": "2026-12-16", "note": "Đơn hàng đã rời kho phân loại TP.HCM"}]}
+  [Step 2/6] Calling model (Qwen-27B)
+  [Step 2] Model returned final answer (no tool calls).
+Trả lời của Agent:
+Chào bạn Minh Anh! 👋
+
+Mình đã kiểm tra đơn hàng **DH1024** của bạn rồi ạ. Dưới đây là thông tin chi tiết:
+
+**📦 Trạng thái:** Đang giao hàng
+**🚚 Đơn vị vận chuyển:** Giao Hàng Nhanh
+**📍 Vị trí hiện tại:** Đơn hàng đã rời kho phân loại TP.HCM
+**📅 Dự kiến giao:** 16/12/2026
+
+**Chi tiết sản phẩm:**
+- Áo thun basic màu trắng (Size L) x2 — 159.000đ
+- Balo laptop chống nước NovaTech x1 — 450.000đ
+- **Tổng cộng: 768.000đ**
+
+Đơn của bạn đang được xử lý bình thường theo đúng tiến độ ạ. Bạn cứ yên tâm chờ nhận hàng nhé! Nếu có bất kỳ thắc mắc nào khác, mình luôn sẵn sàng hỗ trợ. 😊
+
+--- Câu hỏi 2 ---
+Khách hàng: Shop ơi áo thun basic màu trắng size L còn hàng không và giá bao nhiêu?
+Intent Pydantic: {"intent":"check_inventory","order_id":null,"phone":null}
+Ngân sách bước: 2/6 | Tool calls: 1/10 | Stop reason: completed
+Trace:
+  [Intent] {"intent":"check_inventory","order_id":null,"phone":null}
+  [Step 1/6] Calling model (Qwen-27B)
+  [Tool 1/10] lookup_inventory({"query": "Áo thun basic trắng size L"}) -> {"found": true, "count": 1, "items": [{"sku": "AT-BASIC-TRANG-L", "name": "Áo thun basic màu trắng", "category": "Thời trang", "size": "L", "color": "Trắng", "price": 159000, "stock": 18}]}
+  [Step 2/6] Calling model (Qwen-27B)
+  [Step 2] Model returned final answer (no tool calls).
+Trả lời của Agent:
+Dạ có sẵn ạ! 😊
+
+**Áo thun basic màu trắng – Size L**
+- Tồn kho: **18 sản phẩm**
+- Giá bán: **159.000đ**
+
+Bạn có muốn đặt hàng luôn không ạ?
+
+--- Câu hỏi 3 ---
+Khách hàng: Mình muốn hỏi áo thun basic màu đen size M còn hàng không và shop có voucher giảm giá nào cho đơn 300k không?
+Intent Pydantic: {"intent":"check_inventory","order_id":null,"phone":null}
+Ngân sách bước: 2/6 | Tool calls: 1/10 | Stop reason: completed
+Trace:
+  [Intent] {"intent":"check_inventory","order_id":null,"phone":null}
+  [Step 1/6] Calling model (Qwen-27B)
+  [Tool 1/10] lookup_inventory({"query": "Áo thun basic đen size M"}) -> {"found": true, "count": 1, "items": [{"sku": "AT-BASIC-DEN-M", "name": "Áo thun basic màu đen", "category": "Thời trang", "size": "M", "color": "Đen", "price": 159000, "stock": 0}]}
+  [Step 2/6] Calling model (Qwen-27B)
+  [Step 2] Model returned final answer (no tool calls).
+Trả lời của Agent:
+Chào bạn, cảm ơn bạn đã quan tâm đến sản phẩm của NovaShop!
+
+**1. Về tồn kho áo thun basic màu đen size M:**
+Rất tiếc, hiện tại mẫu **Áo thun basic màu đen size M** (giá 159.000đ) đã **hết hàng**. Bạn có thể để lại thông tin để shop liên hệ khi có hàng lại, hoặc xem thử các size/màu khác nhé.
+
+**2. Về voucher cho đơn 300k:**
+Có ạ! Shop đang có mã **NOVASHOP20** giúp bạn **giảm 20k cho đơn từ 300k**. Bạn chỉ cần nhập mã này tại bước thanh toán trong giỏ hàng là được. Ngoài ra, đơn từ 500k còn được **miễn phí ship** nữa.
+
+Nếu bạn cần hỗ trợ thêm gì, cứ nhắn mình nhé! 😊
