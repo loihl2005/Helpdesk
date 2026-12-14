@@ -1,0 +1,47 @@
+[
+  {
+    "sku": "AT-BASIC-TRANG-L",
+    "name": "Áo thun basic màu trắng",
+    "category": "Thời trang",
+    "size": "L",
+    "color": "Trắng",
+    "price": 159000,
+    "stock": 18
+  },
+  {
+    "sku": "AT-BASIC-DEN-M",
+    "name": "Áo thun basic màu đen",
+    "category": "Thời trang",
+    "size": "M",
+    "color": "Đen",
+    "price": 159000,
+    "stock": 0
+  },
+  {
+    "sku": "BALO-TECH-01",
+    "name": "Balo laptop chống nước NovaTech",
+    "category": "Phụ kiện",
+    "size": "15.6 inch",
+    "color": "Xám",
+    "price": 450000,
+    "stock": 7
+  },
+  {
+    "sku": "BINH-GIU-NHIET-500",
+    "name": "Bình giữ nhiệt inox 500ml",
+    "category": "Đồ gia dụng",
+    "size": "500ml",
+    "color": "Bạc",
+    "price": 220000,
+    "stock": 25
+  },
+  {
+    "sku": "DEN-BAN-LED-02",
+    "name": "Đèn bàn học chống cận LED",
+    "category": "Đồ gia dụng",
+    "size": "Tiêu chuẩn",
+    "color": "Trắng",
+    "price": 340000,
+    "stock": 4
+  }
+]

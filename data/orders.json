@@ -1,0 +1,62 @@
+[
+  {
+    "order_id": "DH1024",
+    "phone": "0901234567",
+    "customer_name": "Nguyễn Minh Anh",
+    "items": [
+      {
+        "sku": "AT-BASIC-TRANG-L",
+        "name": "Áo thun basic màu trắng (Size L)",
+        "qty": 2,
+        "price": 159000
+      },
+      {
+        "sku": "BALO-TECH-01",
+        "name": "Balo laptop chống nước NovaTech",
+        "qty": 1,
+        "price": 450000
+      }
+    ],
+    "total_amount": 768000,
+    "status": "Đang giao hàng",
+    "carrier": "Giao Hàng Nhanh",
+    "estimated_delivery": "2026-12-16",
+    "note": "Đơn hàng đã rời kho phân loại TP.HCM"
+  },
+  {
+    "order_id": "DH1025",
+    "phone": "0912345678",
+    "customer_name": "Trần Quốc Bảo",
+    "items": [
+      {
+        "sku": "BINH-GIU-NHIET-500",
+        "name": "Bình giữ nhiệt inox 500ml",
+        "qty": 1,
+        "price": 220000
+      }
+    ],
+    "total_amount": 220000,
+    "status": "Đang chuẩn bị hàng",
+    "carrier": "Viettel Post",
+    "estimated_delivery": "2026-12-18",
+    "note": "Kho đang đóng gói sản phẩm"
+  },
+  {
+    "order_id": "DH1026",
+    "phone": "0987654321",
+    "customer_name": "Lê Thu Hà",
+    "items": [
+      {
+        "sku": "AT-BASIC-DEN-M",
+        "name": "Áo thun basic màu đen (Size M)",
+        "qty": 1,
+        "price": 159000
+      }
+    ],
+    "total_amount": 159000,
+    "status": "Đã giao thành công",
+    "carrier": "Giao Hàng Tiết Kiệm",
+    "estimated_delivery": "2026-12-12",
+    "note": "Khách hàng đã nhận hàng và thanh toán COD"
+  }
+]
